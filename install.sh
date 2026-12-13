@@ -71,7 +71,7 @@ chsh -s `which fish`
 brew install rcm
 
 if [ ! -d "$HOME/.dotfiles" ]; then
-    git clone https://github.com/clintcparker/dotfiles.git $HOME/.dotfiles
+    git clone --recurse-submodules https://github.com/clintcparker/dotfiles.git $HOME/.dotfiles
     git -C $HOME/.dotfiles remote set-url --push origin git@github.com:clintcparker/dotfiles.git
 fi
 chmod +x $HOME/.dotfiles/hooks/post-up
