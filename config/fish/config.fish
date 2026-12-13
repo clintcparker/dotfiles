@@ -5,6 +5,14 @@ if test -x /opt/homebrew/bin/brew
     /opt/homebrew/bin/brew shellenv | source
 end
 
+# /opt/homebrew/bin/dotnet is a bash shim, not the muxer, and has no sdk/ dir beside it. Tools that
+# locate the SDK by probing <dir-of-dotnet>/sdk — MSBuildLocator, and so C# Dev Kit's test runner —
+# find nothing and fail with "Failed to find all versions of .NET Core MSBuild". Put the real root
+# ahead of the shim. Must come AFTER brew shellenv, which re-prepends /opt/homebrew/bin.
+if test -d /opt/homebrew/opt/dotnet/libexec
+    fish_add_path -m /opt/homebrew/opt/dotnet/libexec
+end
+
 if test "$TERM_PROGRAM" != "WarpTerminal"
     ##### PLUGINS AND TOOLS (DISABLED FOR WARP) - BELOW
 
@@ -66,6 +74,11 @@ if test "$TERM_PROGRAM" != "WarpTerminal"
     # Trunk (Rust WASM bundler)
     if test -d ~/.asdf/installs/rust/1.77.0/bin
         fish_add_path ~/.asdf/installs/rust/1.77.0/bin
+    end
+
+    # Rustup toolchain (must come after the trunk block so it wins on PATH)
+    if test -d ~/.cargo/bin
+        fish_add_path ~/.cargo/bin
     end
 
     # Docker aliases (route to podman)
