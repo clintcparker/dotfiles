@@ -11,7 +11,7 @@ One repo, split by machine type with [rcm](https://github.com/thoughtbot/rcm) ta
 
 | Set | Used by | What belongs there |
 |---|---|---|
-| top level | every machine | fish basics, prompt, shared git settings |
+| top level | every machine | fish basics, prompt, shared git settings, `CLAUDE.md` |
 | `tag-mac` | both Macs | Homebrew, dotnet, asdf, Finicky, Rex, `Brewfile.common` |
 | `tag-laptop` | laptop | slim `Brewfile`, minimal Hammerspoon |
 | `tag-desktop` | desktop | full `Brewfile`, Hammerspoon Spoons, Bunches, scripts |
@@ -21,6 +21,8 @@ One repo, split by machine type with [rcm](https://github.com/thoughtbot/rcm) ta
 - Add a file to the narrowest set that fits, then run `rcup`.
 - `~/.gitconfig` is a local file that includes `~/.gitconfig.shared`. Tools can write to it freely.
 - fish settings live in `conf.d`, one file per tool.
+- `~/.claude/CLAUDE.md` is linked from here. Machine-specific or private rules go in
+  `~/.claude/CLAUDE.local.md`, which stays local.
 - This repo is public. Keep out SSH config, private addresses, tokens and files that apps rewrite.
 
 ## Some of what is managed here
