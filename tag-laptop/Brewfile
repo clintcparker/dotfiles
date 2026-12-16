@@ -1,0 +1,24 @@
+# gold: travel laptop. Keep this short.
+instance_eval File.read(File.expand_path("~/.Brewfile.common")), "Brewfile.common"
+
+## Command line
+brew "bash"                       # Modern bash (macOS ships 3.2)
+brew "dotnet"                     # .NET SDK (see fish conf.d/10-dotnet)
+brew "md2pdf"                     # Markdown to PDF
+
+## Apps
+cask "claude"                     # Claude desktop app
+cask "macdown-3000"               # Markdown editor
+
+## Mac App Store (sign in first)
+mas "Apple Configurator", id: 1037126344 # iOS device setup
+mas "Tailscale", id: 1475387142   # Tailnet VPN
+
+## VS Code extensions
+vscode "clancey.comet-debug"
+vscode "derivitec-ltd.vscode-dotnet-adapter"
+vscode "formulahendry.dotnet-test-explorer"
+vscode "ionide.ionide-fsharp"
+vscode "jackiotyu.git-worktree-manager"
+vscode "ms-dotnettools.vscode-dotnet-pack"
+vscode "ms-vscode.vscode-speech"

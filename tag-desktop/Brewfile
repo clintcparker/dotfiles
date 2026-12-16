@@ -1,0 +1,108 @@
+# silver: primary desktop. Records what is installed; not yet cleaned up.
+instance_eval File.read(File.expand_path("~/.Brewfile.common")), "Brewfile.common"
+
+## Taps
+tap "arthur-ficial/tap"
+tap "azure/azd"
+tap "azure/functions"
+tap "cameroncooke/axe"
+
+## Command line
+brew "actionlint"
+brew "ansible"
+brew "arthur-ficial/tap/apfel"
+brew "asc"
+brew "azure-cli"                  # az — general Azure CLI
+brew "azure/functions/azure-functions-core-tools@4"
+brew "binaryen"
+brew "cameroncooke/axe/axe"
+brew "cloudflared"                # Cloudflare Tunnel client, service not running
+brew "dotnet@10"
+brew "gitleaks"
+brew "go-task"
+brew "just"
+brew "kepubify"
+brew "mkcert"
+brew "nginx"                      # reverse proxy, service not running
+brew "node"
+brew "ntfy"
+brew "pandoc"
+brew "postgresql@14"
+brew "powershell"                 # duplicate — the powershell CASK below is the kept install
+brew "pv"
+brew "python@3.10"                # EOL Oct 2026, unused
+brew "python@3.11"                # security-fixes-only upstream, unused
+brew "qemu"                       # VM emulator, likely leftover from pre-applehv podman-machine
+brew "semgrep"
+brew "socket_vmnet"               # rootless networking for QEMU — goes with qemu
+brew "spoof-mac"                  # MAC address spoofer, service not running
+brew "sshuttle"                   # SSH-based VPN, unused
+brew "swiftformat"
+brew "swiftlint"
+brew "syncthing"                  # Syncs the Obsidian vaults
+brew "tailscale"
+brew "telnet"
+brew "tor"                        # service not running
+brew "unbound"                    # DNS resolver, service not running (numa covers this)
+brew "uv"
+brew "wimlib"                     # Windows .wim imaging — one-off install
+brew "xcbeautify"
+brew "xcodegen"
+
+## Apps
+cask "android-commandlinetools"
+cask "audacity"                   # audio editor, unused
+cask "azure-data-studio"          # retired by Microsoft Feb 2026 (use VS Code MSSQL ext)
+cask "azure/azd/azd"
+cask "bunch"                      # App/context launcher (Bunches/ in this repo)
+cask "calibre"                    # E-book library manager
+cask "cheatsheet"
+cask "cloudflare-warp"            # WARP VPN, unused
+cask "digikam"                    # photo manager, unused
+cask "ipfs-desktop"               # IPFS node, unused (old "ipfs" Caskroom husk also present — shares IPFS Desktop.app, remove carefully)
+cask "karabiner-elements"         # Keyboard remapping
+cask "lasso-app"                  # Window move/resize (renamed from "lasso" — old Caskroom husk still present; remove husk carefully, it shares Lasso.app)
+cask "macdown"                    # Markdown editor, superseded by Obsidian/Joplin
+cask "microsoft-openjdk"
+cask "microsoft-remote-desktop"   # superseded by "Windows App" (mas, below)
+cask "monitorcontrol"             # Brightness/volume for external monitors
+cask "mono-mdk-for-visual-studio"
+cask "multitouch"                 # Extra trackpad/Magic Mouse gestures
+cask "nimbalyst"
+cask "powershell"                 # PowerShell (the kept install; formula copy is flagged above)
+cask "rewind"                     # screen/audio recall subscription, unused
+cask "rex-app"                    # Terminal sessions across machines
+cask "transmission"               # BitTorrent client
+cask "ungoogled-chromium"
+cask "visual-studio-code@insiders" # VS Code prerelease channel
+cask "xamarin-mac"
+cask "zed"
+
+## Mac App Store (sign in first)
+mas "Canary Mail", id: 1236045954 # mail client, unused
+mas "Divvy", id: 413857545
+mas "Grammarly for Safari", id: 1462114288
+mas "Slack", id: 803453959
+mas "WhatsApp", id: 310633997
+mas "Xcode", id: 497799835        # Apple IDE / toolchain
+mas "iMovie", id: 408981434
+
+## VS Code extensions
+vscode "alfredoperez.speckit-companion"
+vscode "azurite.azurite"
+vscode "bierner.markdown-mermaid"
+vscode "bradenterry.agent-worktrees"
+vscode "coder.coder-remote"
+vscode "dndd.open-in-obsidian"
+vscode "dreamcatcher45.podmanager"
+vscode "firefox-devtools.vscode-firefox-debug"
+vscode "kotfu.bunch"
+vscode "ms-azuretools.vscode-bicep"
+vscode "ms-edgedevtools.vscode-edge-devtools"
+vscode "ms-ossdata.vscode-pgsql"
+vscode "ms-vscode-remote.vscode-remote-extensionpack"
+vscode "ms-vscode.makefile-tools"
+vscode "rfsales.speckit-assistant"
+vscode "swellaby.vscode-rust-test-adapter"
+vscode "willasm.obsidian-md-vsc"
+vscode "yy0931.vscode-sqlite3-editor"

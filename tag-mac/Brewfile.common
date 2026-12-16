@@ -1,0 +1,133 @@
+# Packages on every Mac. Loaded by each machine's Brewfile.
+# List only things you chose, not their dependencies.
+
+## Taps
+tap "clintcparker/tap"
+tap "gordonbeeming/tap"
+tap "razvandimescu/tap"
+
+## Command line
+brew "asdf"                       # Multi-runtime version manager (see tool-versions)
+brew "clintcparker/tap/site-checker" # Menu-bar site monitor
+brew "cloc"                       # Count lines of code
+brew "coreutils"                  # GNU file/shell/text utilities (g-prefixed)
+brew "difftastic"                 # Syntax-aware diff
+brew "ffmpeg"                     # Audio/video convert-anything (pulls in most of the deps section)
+brew "fish"                       # Login shell
+brew "gh"                         # GitHub CLI
+brew "git-quick-stats"            # Git repo statistics
+brew "gum"                        # Pretty prompts/pickers for shell scripts
+brew "jq"                         # Command-line JSON processor
+brew "mas"                        # Mac App Store CLI — installs the mas section below
+brew "podman"                     # OCI containers (docker replacement)
+brew "podman-compose"             # docker-compose equivalent for podman
+brew "razvandimescu/tap/numa"     # Clint's DNS resolver w/ ad blocking + .numa local proxy (razvandimescu/tap; data in /usr/local/var/numa)
+brew "rcm"                        # Dotfile manager — this repo is deployed with it (see rcrc)
+brew "starship"                   # Cross-shell prompt
+brew "thefuck"                    # Corrects the previous mistyped command
+brew "yt-dlp"                     # Video/audio downloader
+
+## Apps
+cask "browserosaurus"             # Interactive browser picker (kept alongside finicky on purpose)
+cask "finicky"                    # Routes links to the right browser (finicky.js in this repo)
+cask "firefox"                    # Main browser
+cask "firefox@developer-edition"  # Firefox dev channel
+cask "font-caskaydia-cove-nerd-font" # Cascadia Code + nerd-font glyphs, for terminal/prompt
+cask "google-chrome"              # Chrome
+cask "gordonbeeming/tap/claude-bar" # Claude usage in the menu bar
+cask "hammerspoon"                # Lua-scriptable macOS automation (config in this repo)
+cask "joplin"                     # Notes/to-dos with sync
+cask "microsoft-auto-update"      # Updater for Edge/Office — keep while they're installed
+cask "microsoft-edge"             # Edge
+cask "nightfall"                  # Menu-bar dark mode toggle
+cask "obsidian"                   # Markdown knowledge base
+cask "onedrive"                   # File sync. Use this, never the App Store copy: two copies broke sync in Dec 2026
+cask "podman-desktop"             # GUI for podman containers
+cask "stats"                      # Menu-bar system monitor
+cask "visual-studio-code"         # Main editor — the vscode section below restores its extensions
+cask "vlc"                        # Plays everything
+
+## Mac App Store (sign in first)
+mas "Developer", id: 640199958    # Apple WWDC/videos app
+mas "Hand Mirror", id: 1502839586 # Menu-bar camera check
+mas "Instapaper", id: 288545208   # Read-later client
+mas "Microsoft Excel", id: 462058435 # Office
+mas "Microsoft OneNote", id: 784801555 # Office
+mas "Microsoft PowerPoint", id: 462062816 # Office
+mas "Microsoft Word", id: 462054704 # Office
+mas "Pi-hole Remote", id: 1515445551 # Pi-hole dashboard/control
+mas "Windows App", id: 1295203466 # Microsoft remote desktop (successor to the flagged cask)
+mas "WireGuard", id: 1451685025   # WireGuard VPN
+
+## VS Code extensions
+vscode "anthropic.claude-code"
+vscode "astro-build.astro-vscode"
+vscode "austincummings.razor-plus"
+vscode "bmalehorn.vscode-fish"
+vscode "clintcparker-ext.git-ignore-and-untrack"
+vscode "docker.docker"
+vscode "docsmsft.docs-yaml"
+vscode "formulahendry.dotnet"
+vscode "ginfuru.ginfuru-better-solarized-dark-theme"
+vscode "github.codespaces"
+vscode "github.remotehub"
+vscode "github.vscode-github-actions"
+vscode "github.vscode-pull-request-github"
+vscode "hbenl.vscode-test-explorer"
+vscode "khaeransori.json2csv"
+vscode "llvm-vs-code-extensions.lldb-dap"
+vscode "mebrahtom.plantumlpreviewer"
+vscode "ms-azuretools.vscode-azure-github-copilot"
+vscode "ms-azuretools.vscode-azure-mcp-server"
+vscode "ms-azuretools.vscode-azurefunctions"
+vscode "ms-azuretools.vscode-azureresourcegroups"
+vscode "ms-azuretools.vscode-azurestaticwebapps"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-azuretools.vscode-docker"
+vscode "ms-dotnettools.blazorwasm-companion"
+vscode "ms-dotnettools.csdevkit"
+vscode "ms-dotnettools.csharp"
+vscode "ms-dotnettools.dotnet-maui"
+vscode "ms-dotnettools.vscode-dotnet-runtime"
+vscode "ms-kubernetes-tools.vscode-kubernetes-tools"
+vscode "ms-playwright.playwright"
+vscode "ms-python.debugpy"
+vscode "ms-python.isort"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "ms-toolsai.jupyter"
+vscode "ms-toolsai.jupyter-keymap"
+vscode "ms-toolsai.jupyter-renderers"
+vscode "ms-toolsai.vscode-jupyter-cell-tags"
+vscode "ms-toolsai.vscode-jupyter-slideshow"
+vscode "ms-vscode-remote.remote-containers"
+vscode "ms-vscode-remote.remote-ssh"
+vscode "ms-vscode-remote.remote-ssh-edit"
+vscode "ms-vscode-remote.remote-wsl"
+vscode "ms-vscode.azure-repos"
+vscode "ms-vscode.live-server"
+vscode "ms-vscode.mono-debug"
+vscode "ms-vscode.powershell"
+vscode "ms-vscode.remote-explorer"
+vscode "ms-vscode.remote-repositories"
+vscode "ms-vscode.remote-server"
+vscode "ms-vscode.test-adapter-converter"
+vscode "ms-vsliveshare.vsliveshare"
+vscode "redhat.vscode-yaml"
+vscode "rust-lang.rust-analyzer"
+vscode "ryanluker.vscode-coverage-gutters"
+vscode "ryanolsonx.solarized"
+vscode "simonsiefke.svg-preview"
+vscode "singularityinc.claude-notifier"
+vscode "skyapps.fish-vscode"
+vscode "streetsidesoftware.code-spell-checker"
+vscode "sumneko.lua"
+vscode "swiftlang.swift-vscode"
+vscode "tamasfe.even-better-toml"
+vscode "tauri-apps.tauri-vscode"
+vscode "tomoki1207.pdf"
+vscode "unifiedjs.vscode-mdx"
+vscode "vadimcn.vscode-lldb"
+vscode "virgilsisoe.hammerspoon"
+vscode "yinfei.luahelper"

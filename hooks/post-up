@@ -1,16 +1,35 @@
 #!/bin/sh
+# Runs after every rcup, so each step must be safe to repeat.
 
-echo "running rcm post-up hook"
+# Remove links left behind by files that moved or were dropped from this repo.
+for dir in "$HOME/.config" "$HOME/.bin" "$HOME/.hammerspoon" "$HOME/.Bunches" "$HOME/.bundle"; do
+    [ -d "$dir" ] && find "$dir" -type l -lname "*/.dotfiles/*" ! -exec test -e {} \; -exec rm {} \;
+done
+find "$HOME" -maxdepth 1 -type l -lname "*/.dotfiles/*" ! -exec test -e {} \; -exec rm {} \;
 
-echo "running rcm post-up hook: fish"
-git -C $HOME/.dotfiles/config/fish/functions submodule update --init --recursive
-fish -c "fish $HOME/.config/fish/functions/install"
+# Repo documents that older versions linked into the home folder.
+for f in README.md LICENSE MAINTENANCE.md install.sh macos.fish; do
+    [ -L "$HOME/.$f" ] && rm "$HOME/.$f"
+done
 
-echo "completed rcm post-up hook: fish"
+# ~/.gitconfig is a local file that includes the shared settings.
+[ -L "$HOME/.gitconfig" ] && rm "$HOME/.gitconfig"
+touch "$HOME/.gitconfig"
+git config --global --unset-all include.path '\.dotfiles/gitconfig$' || true
+if ! git config --file "$HOME/.gitconfig" --get-all include.path | grep -qx '~/.gitconfig.shared'; then
+    git config --file "$HOME/.gitconfig" --add include.path '~/.gitconfig.shared'
+fi
+gh=$(PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:$PATH" command -v gh)
+if [ -n "$gh" ]; then
+    for host in https://github.com https://gist.github.com; do
+        git config --file "$HOME/.gitconfig" --get-all "credential.$host.helper" >/dev/null && continue
+        git config --file "$HOME/.gitconfig" --add "credential.$host.helper" ""
+        git config --file "$HOME/.gitconfig" --add "credential.$host.helper" "!$gh auth git-credential"
+    done
+fi
 
+# The old functions submodule added itself to a saved fish path.
+command -v fish >/dev/null && fish -c 'set -qU fish_function_path; and set -eU fish_function_path'
 
-
-# mark everything in ~/.bin as executable
-chmod +x $HOME/.bin/*
-
-echo "completed rcm post-up hook"
+[ -d "$HOME/.bin" ] && chmod +x "$HOME"/.bin/* 2>/dev/null
+exit 0

@@ -19,7 +19,7 @@ export default {
         }
       },
       {
-        match: (_url, { opener }) => ["FMail2", "Messages", "OneDrive"].includes(opener?.name),
+        match: (_url, { opener }) => ["FMail3", "Messages", "OneDrive"].includes(opener?.name),
         browser: {
           name: "Firefox",
         }

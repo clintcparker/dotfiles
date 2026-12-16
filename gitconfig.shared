@@ -1,0 +1,13 @@
+# Shared git settings. Each machine's ~/.gitconfig is a small local file that
+# includes this one, so tools that write git config never dirty this repo.
+# hooks/post-up creates that file and adds the credential helper for the machine.
+[user]
+	name = Clint Parker
+	email = me@clintparker.com
+[core]
+	editor = nano
+	excludesFile = ~/.gitignore_global
+[init]
+	defaultBranch = main
+[alias]
+	ignore = "!f() { echo $1 >> .gitignore; }; f"
